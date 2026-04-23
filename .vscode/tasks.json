@@ -1,0 +1,34 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build govips-win",
+            "type": "shell",
+            "options": {
+                "env": {
+                    "CGO_ENABLED": "1",
+                    "CC": "${workspaceFolder}\\.tools\\llvm-mingw\\llvm-mingw-20260421-ucrt-x86_64\\bin\\x86_64-w64-mingw32-gcc.exe",
+                    "CXX": "${workspaceFolder}\\.tools\\llvm-mingw\\llvm-mingw-20260421-ucrt-x86_64\\bin\\x86_64-w64-mingw32-g++.exe",
+                    "PKG_CONFIG": "C:\\ProgramData\\chocolatey\\bin\\pkg-config.exe",
+                    "PKG_CONFIG_PATH": "${workspaceFolder}\\.tools\\vips\\lib\\pkgconfig",
+                    "CGO_CFLAGS": "",
+                    "CGO_CPPFLAGS": "",
+                    "CGO_CXXFLAGS": "",
+                    "PATH": "${workspaceFolder}\\.tools\\llvm-mingw\\llvm-mingw-20260421-ucrt-x86_64\\bin;${workspaceFolder}\\.tools\\vips\\bin;${env:PATH}",
+                    "VIPS_HOME": "${workspaceFolder}\\.tools\\vips",
+                    "PKG_CONFIG_LIBDIR": "${workspaceFolder}\\.tools\\vips\\lib\\pkgconfig",
+                    "CGO_LDFLAGS": "-L${workspaceFolder}\\.tools\\vips\\lib"
+                }
+            },
+            "windows": {
+                "command": "go",
+                "args": [
+                    "build",
+                    "-o",
+                    "${workspaceFolder}/target/debug_bin/govips-win.exe",
+                    "."
+                ]
+            },
+        }
+    ]
+}

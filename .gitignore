@@ -1,0 +1,10 @@
+.tools/
+target/
+resized.jpg
+
+# Go
+*.exe
+*.test
+*.out
+.coverprofile
+coverage.out

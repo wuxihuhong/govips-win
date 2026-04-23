@@ -1,0 +1,25 @@
+{
+    // 使用 IntelliSense 了解相关属性。 
+    // 悬停以查看现有属性的描述。
+    // 欲了解更多信息，请访问: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "run govips-win",
+            "type": "go",
+            "request": "launch",
+            "mode": "exec",
+            "env": {
+                "PATH": "${workspaceFolder}\\.tools\\llvm-mingw\\llvm-mingw-20260421-ucrt-x86_64\\bin;${workspaceFolder}\\.tools\\vips\\bin;${env:PATH}",
+                "VIPS_HOME": "${workspaceFolder}\\.tools\\vips"
+            },
+            "windows": {
+                "program": "${workspaceFolder}/target/debug_bin/govips-win.exe",
+                "args": [
+             
+                ]
+            },
+            "preLaunchTask": "build govips-win"
+        }
+    ]
+}
